@@ -1,0 +1,7 @@
+.clipboard-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.clipboard-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.clipboard-app section { display:flex; gap:8px; margin-bottom:12px; }
+.clipboard-app textarea { flex:1; min-height:76px; }
+.clip-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; background:rgba(255,255,255,.035); }
+.clip-row pre { margin:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.clip-row span { color:var(--text-muted); font-size:12px; }

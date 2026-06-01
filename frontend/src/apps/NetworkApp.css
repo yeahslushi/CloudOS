@@ -1,0 +1,262 @@
+.network-app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 30px;
+  gap: 14px;
+  padding: 16px;
+  background: #101820;
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+.network-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.network-kicker {
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.network-overview h2 {
+  margin-top: 4px;
+  font-size: 23px;
+  letter-spacing: 0;
+}
+
+.network-overview p {
+  max-width: 720px;
+  margin-top: 8px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.network-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+  gap: 14px;
+}
+
+.network-card {
+  min-height: 0;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.active-route {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.active-route span,
+.profile-actions span {
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.active-route strong {
+  font-size: 16px;
+}
+
+.active-route code,
+.network-profile code {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.active-route button {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.active-route small {
+  color: var(--success);
+  font-family: var(--font-mono);
+}
+
+.network-section-head {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.network-card h3,
+.network-section-head h3 {
+  font-size: 14px;
+  margin: 0;
+}
+
+.network-section-head button,
+.profile-actions button {
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.06);
+  color: var(--text-primary);
+  border-radius: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+
+.profile-list {
+  overflow: auto;
+}
+
+.network-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.network-profile.selected {
+  background: rgba(45,212,191,0.11);
+  outline: 1px solid rgba(45,212,191,0.35);
+  outline-offset: -1px;
+}
+
+.profile-main {
+  min-width: 0;
+  display: flex;
+  gap: 11px;
+}
+
+.profile-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+}
+
+.profile-title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.profile-desc {
+  color: var(--text-secondary);
+  font-size: 12px;
+  margin: 3px 0 5px;
+  line-height: 1.35;
+}
+
+.profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.profile-actions button:hover,
+.network-section-head button:hover {
+  background: rgba(255,255,255,0.11);
+}
+
+.network-card > h3 {
+  padding: 12px 12px 0;
+}
+
+.network-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.network-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+}
+
+.network-form input,
+.network-form select {
+  font-family: var(--font-ui);
+}
+
+.network-note {
+  margin: 0 12px 12px;
+  padding: 11px;
+  background: rgba(96,165,250,0.11);
+  border: 1px solid rgba(96,165,250,0.25);
+  border-radius: 8px;
+}
+
+.network-note p {
+  margin-top: 5px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.vpn-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(45,212,191,0.1);
+  border-color: rgba(45,212,191,0.24);
+}
+
+.vpn-note code {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.network-status span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.network-status .online { color: #86efac; }
+.network-status .neutral { color: #93c5fd; }
+
+@media (max-width: 820px) {
+  .network-overview,
+  .network-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .network-app {
+    overflow: auto;
+    grid-template-rows: auto auto 30px;
+  }
+
+  .network-profile {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,137 @@
+.start-menu {
+  position: fixed; bottom: 54px; left: 8px;
+  width: 340px; max-height: 520px;
+  background: var(--bg-menu);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04);
+  z-index: 9100; display: flex; flex-direction: column;
+  overflow: hidden;
+  backdrop-filter: blur(24px);
+}
+.start-header {
+  padding: 12px 12px 8px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.start-search-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-input);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  padding: 0 12px; transition: var(--transition);
+}
+.start-search-wrap:focus-within {
+  border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-muted);
+}
+.start-search-icon { font-size: 13px; opacity: 0.5; flex-shrink: 0; }
+.start-search-input {
+  flex: 1; background: transparent; border: none; outline: none;
+  color: var(--text-primary); font-size: 13px; padding: 9px 0;
+  font-family: var(--font-ui);
+}
+
+.start-recents {
+  padding: 8px 8px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.start-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.start-recent-grid button {
+  min-width: 0;
+  height: 58px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.start-recent-grid button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.start-recent-grid span { font-size: 21px; }
+.start-recent-grid strong {
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start-categories {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.start-categories button {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.start-categories button:hover,
+.start-categories button.active {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  background: var(--accent-muted);
+}
+
+.start-apps-section { flex: 1; overflow-y: auto; padding: 8px; }
+.start-section-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--text-muted);
+  padding: 4px 8px 6px;
+}
+.start-apps-list { display: flex; flex-direction: column; gap: 1px; }
+.start-app-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; border: none; background: transparent;
+  border-radius: var(--radius-md); cursor: pointer;
+  color: var(--text-primary); transition: var(--transition);
+  text-align: left; width: 100%; font-family: var(--font-ui);
+}
+.start-app-row:hover { background: var(--bg-hover); }
+.start-app-icon { font-size: 22px; flex-shrink: 0; width: 28px; text-align: center; }
+.start-app-info { flex: 1; min-width: 0; }
+.start-app-name { font-size: 13px; font-weight: 500; }
+.start-app-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.start-app-cat {
+  font-size: 10px; color: var(--text-muted);
+  background: var(--bg-hover); padding: 2px 7px;
+  border-radius: 8px; flex-shrink: 0; white-space: nowrap;
+}
+.start-empty { text-align: center; color: var(--text-muted); padding: 24px; font-size: 13px; }
+
+.start-footer {
+  border-top: 1px solid var(--border);
+  padding: 8px; display: flex; gap: 4px; flex-shrink: 0;
+}
+.start-footer-btn {
+  flex: 1; padding: 8px; border: none; background: transparent;
+  border-radius: var(--radius-md); color: var(--text-secondary);
+  cursor: pointer; font-family: var(--font-ui); font-size: 12px;
+  transition: var(--transition); display: flex; align-items: center;
+  justify-content: center; gap: 6px;
+}
+.start-footer-btn:hover { background: var(--bg-hover); color: var(--text-primary); }

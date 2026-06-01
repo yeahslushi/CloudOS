@@ -1,0 +1,94 @@
+.cmd-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9200;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 9vh;
+  background: rgba(2, 6, 23, 0.42);
+  backdrop-filter: blur(10px);
+}
+
+.cmd-panel {
+  width: min(680px, calc(100vw - 28px));
+  max-height: min(640px, calc(100vh - 110px));
+  overflow: hidden;
+  border: 1px solid rgba(45,212,191,0.28);
+  background: rgba(8,13,24,0.94);
+  border-radius: 10px;
+  box-shadow: 0 32px 90px rgba(0,0,0,0.62);
+}
+
+.cmd-input-wrap {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-input-wrap span {
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.cmd-input-wrap input {
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 16px;
+}
+
+.cmd-results {
+  max-height: 560px;
+  overflow: auto;
+  padding: 8px;
+}
+
+.cmd-results button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+}
+
+.cmd-results button:hover {
+  border-color: var(--border-accent);
+  background: var(--accent-muted);
+}
+
+.cmd-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+
+.cmd-results strong,
+.cmd-results em {
+  display: block;
+  font-style: normal;
+}
+
+.cmd-results em {
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.cmd-empty {
+  padding: 18px;
+  color: var(--text-muted);
+}

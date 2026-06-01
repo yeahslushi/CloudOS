@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HOSTNAME_DISPLAY="$(hostname)"
+OS_DISPLAY="CloudOS Workspace (Ubuntu Container)"
+MEM_LIMIT="${CLOUDOS_MEMORY_LIMIT:-4g}"
+CPU_LIMIT="${CLOUDOS_CPU_LIMIT:-1.5}"
+DISK_LIMIT="${CLOUDOS_DISK_LIMIT:-5g}"
+KERNEL_DISPLAY="$(uname -r) (shared host kernel)"
+printf '      .--.\n'
+printf '     |o_o |   OS: %s\n' "$OS_DISPLAY"
+printf '     |:_/ |   Host: %s\n' "$HOSTNAME_DISPLAY"
+printf '    //   \\ \\  Kernel: %s\n' "$KERNEL_DISPLAY"
+printf '   (|     | ) CPU limit: %s vCPU\n' "$CPU_LIMIT"
+printf '  /'"'"'\\_   _/`\\ Memory limit: %s\n' "$MEM_LIMIT"
+printf '  \\___)=(___/ Disk target: %s\n' "$DISK_LIMIT"
+printf '             Home: /home/cloud\n'

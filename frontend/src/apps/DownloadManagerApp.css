@@ -1,0 +1,8 @@
+.downloads-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.downloads-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.downloads-app h2 { margin:0; }
+.downloads-app header div { display:flex; gap:8px; }
+.downloads-empty { height:70%; display:grid; place-items:center; color:var(--text-muted); }
+.download-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; background:rgba(255,255,255,.035); }
+.download-row em { display:block; margin-top:3px; color:var(--text-muted); font-style:normal; font-size:12px; }
+.download-row a,.download-row button { border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text-primary); padding:7px 10px; cursor:pointer; text-decoration:none; }

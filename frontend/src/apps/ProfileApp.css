@@ -1,0 +1,8 @@
+.profile-app { height:100%; overflow:auto; padding:18px; background:var(--bg-window); color:var(--text-primary); }
+.profile-app header { display:flex; gap:14px; align-items:center; margin-bottom:16px; }
+.profile-avatar { width:64px; height:64px; display:grid; place-items:center; border-radius:8px; background:linear-gradient(135deg,#14b8a6,#2563eb); color:white; font-size:26px; font-weight:800; }
+.profile-app h2 { margin:0 0 4px; }
+.profile-app p { color:var(--text-muted); }
+.profile-app section { border:1px solid var(--border); border-radius:8px; padding:14px; background:rgba(255,255,255,.035); margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+.profile-app label { color:var(--text-muted); font-size:12px; }
+.profile-msg { padding:10px; border:1px solid var(--border); border-radius:8px; color:var(--text-secondary); }

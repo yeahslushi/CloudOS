@@ -1,0 +1,118 @@
+.weather-app {
+  height: 100%;
+  overflow: auto;
+  padding: 16px;
+  color: var(--text-primary);
+  background: linear-gradient(180deg, rgba(14,165,233,.14), transparent 260px), var(--bg-window);
+}
+
+.weather-app header,
+.weather-hero,
+.weather-stats,
+.forecast-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.weather-app header {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.weather-app h2,
+.weather-app h3,
+.weather-app p { margin: 0; }
+.weather-app p,
+.forecast-card em,
+.forecast-card small,
+.weather-stats span { color: var(--text-muted); }
+
+.weather-msg,
+.weather-hero,
+.weather-search,
+.weather-app section:not(.weather-hero):not(.weather-search) {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255,255,255,.04);
+}
+
+.weather-msg { padding: 10px 12px; margin-bottom: 12px; }
+
+.weather-hero {
+  grid-template-columns: 1fr 1.4fr;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.weather-hero > div > strong {
+  display: block;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.weather-hero > div > span { color: var(--text-secondary); }
+.weather-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.weather-stats div {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(0,0,0,.14);
+}
+.weather-stats span,
+.weather-stats strong { display: block; }
+.weather-stats strong { margin-top: 5px; }
+
+.weather-search {
+  padding: 12px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.weather-search input { width: 100%; }
+.weather-results {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.weather-results button {
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,.14);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 9px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.weather-results button span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+}
+
+.weather-app section:not(.weather-hero):not(.weather-search) { padding: 14px; }
+.forecast-grid {
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  margin-top: 10px;
+}
+
+.forecast-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(0,0,0,.14);
+}
+
+.forecast-card span,
+.forecast-card strong,
+.forecast-card em,
+.forecast-card small { display: block; }
+.forecast-card strong { margin: 6px 0; }
+.forecast-card em { font-style: normal; }
+
+@media (max-width: 620px) {
+  .weather-hero { grid-template-columns: 1fr; }
+}

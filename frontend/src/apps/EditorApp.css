@@ -1,0 +1,40 @@
+.editor-app { display: flex; flex-direction: column; height: 100%; background: #1e1e1e; }
+.editor-menubar {
+  display: flex; align-items: center; gap: 2px;
+  padding: 4px 8px; background: #2d2d2d;
+  border-bottom: 1px solid #404040; flex-shrink: 0;
+}
+.editor-menu-btn {
+  background: transparent; border: none; color: #ccc;
+  padding: 4px 10px; border-radius: var(--radius-sm);
+  cursor: pointer; font-family: var(--font-ui); font-size: 12px;
+  transition: var(--transition);
+}
+.editor-menu-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+.editor-divider { width: 1px; height: 16px; background: #555; margin: 0 4px; }
+.editor-lang-badge {
+  background: rgba(99,179,237,0.15); color: #63b3ed;
+  padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 500;
+}
+.editor-filepath { color: #888; font-size: 11px; font-family: var(--font-mono); }
+.editor-open-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 12px; background: #252526;
+  border-bottom: 1px solid #404040; flex-shrink: 0;
+}
+.editor-open-bar input { flex: 1; max-width: 400px; background: #3c3c3c; border-color: #555; color: #fff; }
+.editor-body { flex: 1; overflow: hidden; }
+.editor-loading {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: #888; font-size: 14px;
+}
+.editor-textarea {
+  width: 100%; height: 100%; background: #1e1e1e; color: #d4d4d4;
+  border: none; outline: none; padding: 12px; resize: none;
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.6;
+}
+.editor-statusbar {
+  display: flex; align-items: center; padding: 3px 12px;
+  background: #007acc; flex-shrink: 0;
+}
+.editor-hint { font-size: 11px; color: rgba(255,255,255,0.7); }

@@ -1,0 +1,8 @@
+.trash-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.trash-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.trash-app h2 { margin:0; }
+.trash-msg { padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; color:var(--text-secondary); }
+.trash-empty { height:70%; display:grid; place-items:center; color:var(--text-muted); }
+.trash-row { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; background:rgba(255,255,255,.035); }
+.trash-row em { display:block; margin-top:3px; color:var(--text-muted); font-style:normal; font-size:12px; }
+.trash-row button { border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text-primary); padding:7px 10px; cursor:pointer; }

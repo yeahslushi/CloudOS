@@ -1,0 +1,8 @@
+.activity-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.activity-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.activity-app h2 { margin:0; }
+.activity-empty { height:70%; display:grid; place-items:center; color:var(--text-muted); }
+.activity-row { display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:8px; background:rgba(255,255,255,.035); }
+.activity-row span { font-size:22px; }
+.activity-row p { margin:4px 0; color:var(--text-secondary); }
+.activity-row em { color:var(--text-muted); font-style:normal; font-size:12px; }

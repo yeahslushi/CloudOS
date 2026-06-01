@@ -1,0 +1,11 @@
+.security-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.security-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.security-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.security-card,.security-app section { border:1px solid var(--border); border-radius:8px; padding:14px; background:rgba(255,255,255,.035); }
+.security-card span,.security-card em { display:block; color:var(--text-muted); font-size:12px; font-style:normal; }
+.security-card strong { display:block; margin:8px 0; font-size:22px; }
+.security-app section { margin-top:12px; }
+.sec-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--border); }
+.sec-row span { color:var(--text-muted); }
+.sec-row.ok strong { color:var(--success); }
+.sec-row.bad strong { color:var(--warning); }

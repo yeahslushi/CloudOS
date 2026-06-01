@@ -1,0 +1,93 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: cloudos
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cloudos_net
+
+  web:
+    image: version5-cloudos:latest
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-35509}:35509"
+    environment:
+      USER_ID: "admin"
+      MONGODB_URI: "mongodb://mongo:27017/cloudos"
+      LATENCY_MODE: "low"
+      BROWSER_STREAM_MODE: "screencast"
+      PUPPETEER_EXECUTABLE_PATH: "/usr/bin/chromium"
+      CHROME_BIN: "/usr/bin/chromium"
+      VPN_GATEWAY_ENABLED: "${VPN_GATEWAY_ENABLED:-0}"
+      VPN_GATEWAY_SOCKS_URL: "${VPN_GATEWAY_SOCKS_URL:-}"
+      VPN_GATEWAY_HTTP_URL: "${VPN_GATEWAY_HTTP_URL:-}"
+      BROWSER_SCREENSHOT_FPS: "60"
+      BROWSER_BLOCK_HEAVY_ASSETS: "0"
+      CONTAINER_PROFILE: "gaming"
+      CONTAINER_FLATPAK_MODE: "permissive"
+      CONTAINER_SHM: "1g"
+      CONTAINER_ENABLE_DRI: "1"
+      CONTAINER_RAM: "3g"
+      CONTAINER_CPUS: "2"
+      CLOUDOS_NODE_ID: "cloudos-us-1"
+      CLOUDOS_NODE_REGION: "US"
+      CLOUDOS_NODE_LABEL: "US Primary"
+      CLOUDOS_NODE_MAX_USERS: "0"
+      CLOUDOS_FALLBACK_URL: ""
+    depends_on:
+      mongo:
+        condition: service_healthy
+    volumes:
+      - ./data/users:/data/users          # persistent user data
+      - /var/run/docker.sock:/var/run/docker.sock # per-user workspace containers
+    networks:
+      - cloudos_net
+
+  privacy-gateway:
+    profiles: ["privacy"]
+    build:
+      context: ./docker/privacy-gateway
+    restart: unless-stopped
+    ports:
+      - "8118:8118" # HTTP proxy
+      - "9050:9050" # SOCKS proxy
+    networks:
+      - cloudos_net
+
+  vpn-gateway:
+    profiles: ["vpn"]
+    build:
+      context: ./docker/vpn-gateway
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      VPN_PROVIDER: "wireguard"
+      WG_CONF_DIR: "/config/wireguard"
+      SOCKS_PORT: "1080"
+      HTTP_PROXY_PORT: "8888"
+    volumes:
+      - ./vpn:/config:ro
+    ports:
+      - "1080:1080"
+      - "8888:8888"
+    networks:
+      - cloudos_net
+
+volumes:
+  mongo_data:
+
+networks:
+  cloudos_net:
+    driver: bridge

@@ -1,0 +1,273 @@
+.chirp-app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100%;
+  min-height: 0;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.chirp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-secondary) 92%, transparent);
+}
+
+.chirp-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chirp-profile strong,
+.chirp-thread-head strong {
+  display: block;
+  font-size: 14px;
+}
+
+.chirp-profile span,
+.chirp-thread-head span,
+.chirp-section-title,
+.chirp-contact em,
+.chirp-conversations span {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.chirp-avatar {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #14b8a6, #2563eb);
+  color: white;
+  font-weight: 800;
+}
+
+.chirp-mini-form,
+.chirp-group-form,
+.chirp-compose {
+  display: flex;
+  gap: 8px;
+}
+
+.chirp-group-form {
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.chirp-mini-form input,
+.chirp-group-form input,
+.chirp-compose input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: var(--bg-input);
+  color: var(--text-primary);
+}
+
+.chirp-mini-form button,
+.chirp-group-form button,
+.chirp-compose button,
+.chirp-thread-head button,
+.chirp-contact .accept {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+.chirp-section-title {
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-weight: 700;
+}
+
+.chirp-contacts,
+.chirp-conversations,
+.chirp-messages {
+  min-height: 0;
+  overflow: auto;
+}
+
+.chirp-contact {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.chirp-contact > button:first-child,
+.chirp-conversations button {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 9px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.chirp-contact > button:first-child:hover,
+.chirp-conversations button:hover,
+.chirp-conversations button.active {
+  background: var(--bg-hover);
+  border-color: var(--border);
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.dot.online {
+  background: #22c55e;
+}
+
+.chirp-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chirp-thread-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chirp-status {
+  margin: 10px 16px 0;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.chirp-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 0;
+  flex: 1;
+}
+
+.chirp-conversations {
+  border-right: 1px solid var(--border);
+  padding: 10px;
+}
+
+.chirp-conversations button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.chirp-conversations em {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 20px;
+  border-radius: 999px;
+  background: #ef4444;
+  color: white;
+  text-align: center;
+  font-size: 11px;
+  font-style: normal;
+}
+
+.chirp-thread {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chirp-messages {
+  flex: 1;
+  padding: 18px;
+}
+
+.chirp-message {
+  max-width: min(72%, 620px);
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+}
+
+.chirp-message.own {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg-secondary));
+}
+
+.chirp-message div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.chirp-message span,
+.chirp-typing,
+.chirp-empty {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.chirp-message p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.chirp-typing {
+  height: 18px;
+  padding: 0 18px;
+}
+
+.chirp-compose {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.chirp-empty.large {
+  display: grid;
+  height: 100%;
+  place-items: center;
+}
+
+@media (max-width: 760px) {
+  .chirp-app,
+  .chirp-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .chirp-sidebar,
+  .chirp-conversations {
+    max-height: 220px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}

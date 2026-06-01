@@ -1,0 +1,6 @@
+.disk-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.disk-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.disk-app section { border:1px solid var(--border); border-radius:8px; padding:14px; margin-top:12px; background:rgba(255,255,255,.035); }
+.disk-app progress { width:100%; accent-color:var(--accent); }
+.disk-row { display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+.disk-row button { border:1px solid var(--border); border-radius:6px; background:transparent; color:var(--text-primary); padding:6px 9px; }

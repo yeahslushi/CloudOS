@@ -1,0 +1,301 @@
+.desktop {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.desktop-grid-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image:
+    linear-gradient(rgba(45,212,191,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,212,191,0.035) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(135deg, rgba(0,0,0,0.95), rgba(0,0,0,0.2));
+  animation: desktopGridDrift 24s linear infinite;
+}
+@keyframes desktopGridDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 44px 44px, 44px 44px; }
+}
+.desktop-surface {
+  flex: 1; position: relative; overflow: hidden; z-index: 1;
+}
+.desktop-icons {
+  position: absolute; top: 16px; left: 16px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, auto);
+  gap: 6px 12px;
+  z-index: 2;
+}
+.desktop-icon {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; padding: 8px 6px; border-radius: var(--radius-md);
+  cursor: pointer; width: 78px; transition: background 0.15s;
+  position: relative;
+}
+.desktop-icon:hover { background: rgba(255,255,255,0.1); backdrop-filter: blur(12px); transform: translateY(-1px); }
+.desktop-icon.selected { background: var(--accent-muted); outline: 1px solid rgba(45,212,191,0.6); }
+.desktop-icon-img { font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); }
+.desktop-icon-label {
+  font-size: 11px; color: #fff; text-align: center;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9), 0 0 8px rgba(0,0,0,0.6);
+  word-break: break-word; line-height: 1.3; max-width: 72px;
+}
+
+.desktop-widgets {
+  position: absolute;
+  right: 24px;
+  top: 22px;
+  width: min(360px, calc(100vw - 220px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.desktop-clock-widget,
+.desktop-weather-widget,
+.desktop-system-widget {
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(8, 13, 24, 0.52);
+  backdrop-filter: blur(18px);
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.desktop-weather-widget {
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.desktop-weather-widget div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.desktop-weather-widget span,
+.desktop-weather-widget em {
+  color: rgba(255,255,255,0.62);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.desktop-weather-widget strong {
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.desktop-weather-widget button {
+  pointer-events: auto;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+}
+
+.desktop-clock-widget {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.desktop-clock-widget strong {
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+.desktop-clock-widget span {
+  margin-top: 8px;
+  color: rgba(255,255,255,0.72);
+  font-size: 13px;
+}
+
+.desktop-system-widget {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.desktop-system-widget div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.desktop-system-widget span {
+  color: rgba(255,255,255,0.58);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.desktop-system-widget strong {
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-system-widget button {
+  pointer-events: auto;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+}
+
+.desktop-system-widget button:hover {
+  background: rgba(255,255,255,0.16);
+}
+
+.desktop-overview {
+  position: absolute;
+  inset: 0;
+  z-index: 8900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: rgba(2, 6, 23, 0.58);
+  backdrop-filter: blur(14px);
+}
+
+.overview-panel {
+  width: min(980px, 100%);
+  max-height: min(680px, 100%);
+  overflow: auto;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  background: rgba(12, 18, 32, 0.92);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.45);
+  padding: 16px;
+}
+
+.overview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.overview-head div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.overview-head strong {
+  color: #fff;
+  font-size: 18px;
+}
+
+.overview-head span,
+.overview-window em,
+.overview-workspaces span {
+  color: rgba(255,255,255,0.58);
+  font-size: 11px;
+  font-style: normal;
+}
+
+.overview-head button,
+.overview-workspaces button,
+.overview-window {
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.overview-head button {
+  padding: 8px 12px;
+}
+
+.overview-workspaces {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.overview-workspaces button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+}
+
+.overview-workspaces button.active,
+.overview-window:hover,
+.overview-workspaces button:hover {
+  background: rgba(99,179,237,0.18);
+  border-color: rgba(99,179,237,0.38);
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.overview-window {
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 5px;
+  padding: 13px;
+  text-align: left;
+}
+
+.overview-icon {
+  font-size: 28px;
+  margin-bottom: auto;
+}
+
+.overview-window strong {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.overview-empty {
+  color: rgba(255,255,255,0.62);
+  padding: 20px 0;
+}
+
+@media (max-width: 780px) {
+  .desktop-icons {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+  }
+
+  .desktop-widgets {
+    display: none;
+  }
+
+  .overview-workspaces {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

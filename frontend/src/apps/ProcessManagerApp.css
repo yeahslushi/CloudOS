@@ -1,0 +1,12 @@
+.proc-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.proc-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.proc-app h2,.proc-app h3 { margin:0; }
+.proc-app section { border:1px solid var(--border); border-radius:8px; margin-top:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.proc-app h3 { padding:10px 12px; border-bottom:1px solid var(--border); font-size:13px; }
+.proc-row { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; align-items:center; padding:10px 12px; border-bottom:1px solid var(--border); }
+.proc-row span { display:block; margin-top:3px; color:var(--text-muted); font-size:11px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.proc-row button { border:1px solid var(--border); background:transparent; color:var(--text-primary); border-radius:6px; padding:5px 8px; cursor:pointer; }
+.proc-row button.danger { color:var(--danger); }
+.proc-row em { color:var(--text-muted); font-style:normal; font-size:12px; }
+.proc-card { padding:12px; color:var(--text-secondary); }
+.proc-row progress { width:160px; accent-color:var(--accent); }

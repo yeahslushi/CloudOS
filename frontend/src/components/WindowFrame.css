@@ -1,0 +1,123 @@
+.window-frame {
+  position: absolute;
+  display: flex; flex-direction: column;
+  background: var(--bg-window);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 18px 54px rgba(0,0,0,0.48), 0 0 0 1px rgba(255,255,255,0.04);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  contain: layout style;
+  transition: box-shadow 0.2s, border-color 0.2s;
+  animation: winAppear 0.18s cubic-bezier(0.34,1.2,0.64,1);
+}
+@keyframes winAppear {
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.window-frame.active {
+  border-color: rgba(45,212,191,0.34);
+  box-shadow: 0 26px 70px rgba(0,0,0,0.7), 0 0 0 1px rgba(45,212,191,0.18), 0 0 34px rgba(45,212,191,0.08);
+}
+.window-frame.active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 34px;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,.65), transparent);
+  opacity: .75;
+}
+.window-frame.inactive {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+.window-frame.inactive .win-titlebar {
+  background: rgba(15,25,48,0.85);
+}
+
+.snap-preview {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+  border: 1px solid rgba(45,212,191,0.55);
+  border-radius: 8px;
+  background: rgba(45,212,191,0.12);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 16px 48px rgba(0,0,0,0.28);
+}
+
+.win-titlebar {
+  height: 34px;
+  background: linear-gradient(90deg, rgba(13,20,34,0.98), rgba(18,26,42,0.88));
+  display: flex; align-items: center;
+  padding: 0 10px;
+  cursor: default; flex-shrink: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+.win-icon { font-size: 14px; margin-right: 8px; flex-shrink: 0; opacity: 0.9; }
+.win-title {
+  flex: 1; font-size: 12px; font-weight: 650;
+  color: var(--text-primary); overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap;
+}
+.win-workspace-select {
+  width: auto;
+  max-width: 86px;
+  height: 24px;
+  margin-right: 8px;
+  padding: 0 22px 0 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.09);
+  background: rgba(0,0,0,0.18);
+  color: var(--text-secondary);
+  font-size: 11px;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+.win-workspace-select:hover {
+  color: var(--text-primary);
+  background: rgba(255,255,255,0.08);
+}
+.win-controls {
+  display: flex; gap: 5px; flex-shrink: 0;
+  -webkit-app-region: no-drag;
+}
+
+.win-btn {
+  width: 24px; height: 24px;
+  border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: filter 0.12s, transform 0.12s;
+  padding: 0; flex-shrink: 0;
+}
+.win-btn:hover { transform: scale(1.12); filter: brightness(1.25); }
+.win-btn:active { transform: scale(0.9); }
+.win-btn.minimize { background: #f6ad55; color: #7b3f00; }
+.win-btn.maximize { background: #68d391; color: #1a4731; }
+.win-btn.close    { background: #fc8181; color: #7b0000; }
+
+/* Dim buttons when window is inactive */
+.window-frame.inactive .win-btn { opacity: 0.45; }
+.window-frame.inactive .win-btn:hover { opacity: 1; }
+
+.win-content {
+  flex: 1; overflow: hidden;
+  display: flex; flex-direction: column;
+}
+
+/* Resize handles */
+.resize-handle { position: absolute; z-index: 20; }
+.resize-n  { top:-3px; left:8px; right:8px; height:6px; cursor:n-resize; }
+.resize-s  { bottom:-3px; left:8px; right:8px; height:6px; cursor:s-resize; }
+.resize-e  { right:-3px; top:8px; bottom:8px; width:6px; cursor:e-resize; }
+.resize-w  { left:-3px; top:8px; bottom:8px; width:6px; cursor:w-resize; }
+.resize-ne { top:-3px; right:-3px; width:12px; height:12px; cursor:ne-resize; }
+.resize-nw { top:-3px; left:-3px; width:12px; height:12px; cursor:nw-resize; }
+.resize-se { bottom:-3px; right:-3px; width:12px; height:12px; cursor:se-resize; }
+.resize-sw { bottom:-3px; left:-3px; width:12px; height:12px; cursor:sw-resize; }
+
+/* Spin animation used by loading states */
+@keyframes spin { to { transform: rotate(360deg); } }

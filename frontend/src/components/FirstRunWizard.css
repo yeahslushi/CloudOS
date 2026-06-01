@@ -1,0 +1,5 @@
+.first-run { position:fixed; inset:0; z-index:10000; display:grid; place-items:center; background:rgba(4,8,16,.78); backdrop-filter:blur(18px); }
+.first-run-panel { width:min(520px,calc(100vw - 32px)); border:1px solid var(--border); border-radius:10px; background:var(--bg-window); color:var(--text-primary); padding:24px; box-shadow:var(--shadow-window); display:flex; flex-direction:column; gap:10px; }
+.first-run h1 { margin:0; }
+.first-run p { margin:0 0 8px; color:var(--text-muted); }
+.first-run label { color:var(--text-muted); font-size:12px; }

@@ -1,0 +1,108 @@
+.updates-app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px;
+  background: #121826;
+  overflow: auto;
+}
+
+.updates-app header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.updates-app header span {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.updates-app h2 {
+  margin-top: 3px;
+  font-size: 24px;
+}
+
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.update-card {
+  min-height: 126px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255,255,255,.045);
+}
+
+.update-card.good {
+  border-color: rgba(104,211,145,.28);
+  background: rgba(104,211,145,.08);
+}
+
+.update-card strong,
+.update-card span {
+  display: block;
+}
+
+.update-card strong {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.update-card span {
+  margin-top: 12px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.update-card p {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.updates-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.updates-actions button {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.055);
+  color: var(--text-primary);
+  border-radius: 7px;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+
+.updates-actions button:hover {
+  border-color: var(--border-accent);
+  background: var(--accent-muted);
+}
+
+.updates-log {
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(0,0,0,.22);
+  color: var(--success);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  overflow: auto;
+}
+
+@media (max-width: 760px) {
+  .updates-grid { grid-template-columns: 1fr; }
+}

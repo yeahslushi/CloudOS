@@ -1,0 +1,81 @@
+.autofix-panel {
+  position: fixed;
+  right: 14px;
+  bottom: 62px;
+  z-index: 10020;
+  width: min(420px, calc(100vw - 28px));
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid rgba(45,212,191,0.34);
+  border-radius: 10px;
+  background: rgba(8,13,24,0.96);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.58);
+  backdrop-filter: blur(18px);
+}
+
+.autofix-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--accent-muted);
+}
+
+.autofix-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.autofix-body strong { font-size: 14px; }
+.autofix-body p { color: var(--text-secondary); line-height: 1.4; }
+.autofix-body code {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.autofix-body span { color: var(--success); font-size: 12px; }
+
+.autofix-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.autofix-actions button,
+.autofix-crash button {
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.07);
+  color: var(--text-primary);
+  border-radius: 8px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+.autofix-actions button:first-child {
+  background: var(--accent);
+  color: #03120f;
+  border-color: var(--accent);
+}
+
+.autofix-actions button:disabled { opacity: 0.55; cursor: default; }
+
+.autofix-crash {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-desktop);
+  color: var(--text-primary);
+}
+
+.autofix-crash span { color: var(--text-secondary); }

@@ -1,0 +1,13 @@
+[
+  {
+    "gameId": "snow-rider-3d",
+    "title": "Snow Rider 3D",
+    "icon": "🛷",
+    "category": "Racing",
+    "source": "browser",
+    "launchMode": "browser",
+    "description": "3D sledding game. Ride down a snowy mountain avoiding obstacles!",
+    "url": "/games/snow-rider-3d/index.html",
+    "tags": ["3d", "local", "keyboard"]
+  }
+]

@@ -1,0 +1,12 @@
+.edge-app { height:100%; overflow:auto; padding:16px; color:var(--text-primary); background:var(--bg-window); }
+.edge-app header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+.edge-app h2,.edge-app h3 { margin:0; }
+.edge-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.edge-card,.edge-app section { border:1px solid var(--border); border-radius:8px; padding:14px; background:rgba(255,255,255,.035); }
+.edge-card span,.edge-card em,.edge-row span { display:block; color:var(--text-muted); font-size:12px; font-style:normal; }
+.edge-card strong { display:block; margin:8px 0; font-size:22px; }
+.edge-app section { margin-top:12px; }
+.edge-row { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--border); }
+.edge-row.ok strong { color:var(--success); }
+.edge-row.warning strong { color:var(--warning); }
+.edge-row.critical strong { color:#ef4444; }

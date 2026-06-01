@@ -1,0 +1,16 @@
+.pkg-installer { height:100%; padding:18px; overflow:auto; background:var(--bg-window); color:var(--text-primary); }
+.pkg-installer.empty { display:grid; place-items:center; color:var(--text-muted); }
+.pkg-installer header { display:flex; align-items:center; gap:14px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.pkg-installer-icon { width:58px; height:58px; display:grid; place-items:center; border-radius:8px; background:var(--accent-muted); font-size:32px; }
+.pkg-installer h2 { margin:0 0 4px; }
+.pkg-installer p { margin:0; color:var(--text-muted); }
+.pkg-installer section { margin-top:16px; border:1px solid var(--border); border-radius:8px; padding:14px; background:rgba(255,255,255,.035); }
+.pkg-installer h3 { margin:0 0 10px; font-size:13px; }
+.pkg-installer dl { display:grid; grid-template-columns:120px minmax(0,1fr); gap:8px 12px; margin:0; }
+.pkg-installer dt { color:var(--text-muted); }
+.pkg-installer dd { margin:0; overflow-wrap:anywhere; font-family:var(--font-mono); font-size:12px; }
+.pkg-perms { display:flex; flex-wrap:wrap; gap:6px; }
+.pkg-perms span { border:1px solid var(--border); border-radius:999px; padding:4px 8px; color:var(--text-secondary); font-size:12px; }
+.pkg-warning { color:var(--warning); }
+.pkg-message { margin-top:14px; padding:10px; border:1px solid var(--border); border-radius:8px; color:var(--text-secondary); }
+.pkg-installer footer { margin-top:16px; display:flex; justify-content:flex-end; }

@@ -1,0 +1,7 @@
+.doctor-app { height:100%; overflow:auto; padding:16px; background:var(--bg-window); color:var(--text-primary); }
+.doctor-app header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.doctor-msg { padding:10px; border:1px solid var(--border); border-radius:8px; margin-bottom:10px; color:var(--text-secondary); }
+.doctor-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:8px; background:rgba(255,255,255,.035); }
+.doctor-row.ok strong { color:var(--success); }
+.doctor-row.bad strong { color:var(--warning); }
+.doctor-row span { display:block; margin-top:4px; color:var(--text-muted); }

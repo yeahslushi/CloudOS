@@ -1,0 +1,329 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_NAME="OxideOS"
+IMAGE_NAME="${IMAGE_NAME:-version5-cloudos:latest}"
+COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.yml}"
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+bold() { printf '\033[1m%s\033[0m\n' "$*"; }
+muted() { printf '\033[2m%s\033[0m\n' "$*"; }
+ok() { printf '\033[32m✓\033[0m %s\n' "$*"; }
+warn() { printf '\033[33m!\033[0m %s\n' "$*"; }
+err() { printf '\033[31m✗\033[0m %s\n' "$*" >&2; }
+
+usage() {
+  cat <<EOF
+$APP_NAME control
+
+Usage:
+  ./oxideos <command> [options]
+
+Commands:
+  setup             Install npm dependencies and build frontend
+  build             Build frontend and Docker image
+  start             Start Mongo + web
+  start:vpn         Start Mongo + web + VPN gateway profile
+  start:privacy     Start Mongo + web + Tor/Privoxy privacy profile
+  stop              Stop services, keep volumes/data
+  down              Stop services and remove compose network, keep volumes/data
+  restart           Rebuild image and restart web
+  seed              Seed admin user and system apps
+  workspace:build   Prebuild the Linux workspace image
+  workspace:rebuild Force rebuild the Linux workspace image
+  reset-db --yes    Drop Mongo data and reseed default apps/admin
+  factory-reset --yes
+                    Stop stack, remove Mongo volume, user containers, and user homes
+  logs [service]    Follow logs, defaults to web
+  status            Show compose status and app URL
+  doctor            Run basic local/deploy checks
+  shell             Open a shell inside the web container
+  clean             Remove stopped user containers and dangling Docker images
+  fix-port          Remove stale containers publishing HOST_PORT
+  help              Show this help
+
+Options:
+  --no-build        For start/start:vpn/start:privacy, skip Docker image build
+  --pull           Pull Mongo base image before starting
+
+Examples:
+  ./oxideos setup
+  ./oxideos start
+  ./oxideos start:vpn
+  ./oxideos logs web
+  ./oxideos stop
+EOF
+}
+
+has_cmd() { command -v "$1" >/dev/null 2>&1; }
+
+env_value() {
+  local key="$1"
+  [ -f .env ] || return 1
+  awk -F= -v k="$key" '$1 == k { gsub(/^"|"$/, "", $2); print $2; exit }' .env
+}
+
+host_port() {
+  printf '%s' "${HOST_PORT:-$(env_value HOST_PORT || printf '35509')}"
+}
+
+web_url() {
+  printf '%s' "${WEB_URL:-http://localhost:$(host_port)}"
+}
+
+compose() {
+  docker compose -f "$COMPOSE_FILE" "$@"
+}
+
+require_docker() {
+  if ! has_cmd docker; then
+    err "Docker is not installed or not in PATH."
+    exit 1
+  fi
+  if ! docker info >/dev/null 2>&1; then
+    err "Docker is installed but the daemon is not reachable."
+    exit 1
+  fi
+  if ! docker compose version >/dev/null 2>&1; then
+    err "Docker Compose v2 is required: docker compose ..."
+    exit 1
+  fi
+}
+
+ensure_env() {
+  if [ ! -f .env ] && [ -f .env.example ]; then
+    cp .env.example .env
+    warn "Created .env from .env.example. Edit secrets/passwords before public deployment."
+  fi
+  mkdir -p data/users vpn/wireguard vpn/openvpn
+}
+
+check_port() {
+  local port
+  port="$(host_port)"
+  if docker ps --format '{{.Names}}\t{{.Ports}}' | grep -E "0\.0\.0\.0:${port}->|:::${port}->" >/dev/null 2>&1; then
+    warn "Host port $port is already used by a running Docker container:"
+    docker ps --format '  {{.Names}}\t{{.Ports}}' | grep -E "0\.0\.0\.0:${port}->|:::${port}->" || true
+    warn "Run ./oxideos fix-port, or set HOST_PORT=35510 in .env"
+    return 1
+  fi
+  if has_cmd ss && ss -ltn "( sport = :$port )" | grep -q ":$port"; then
+    warn "Host port $port appears to be in use:"
+    ss -ltnp "( sport = :$port )" || true
+    warn "Run ./oxideos fix-port, or set HOST_PORT=35510 in .env"
+    return 1
+  fi
+}
+
+setup_node() {
+  if ! has_cmd npm; then
+    err "npm is required for setup/build."
+    exit 1
+  fi
+  bold "Installing backend dependencies"
+  npm install
+  bold "Installing frontend dependencies"
+  (cd frontend && npm install)
+  bold "Building frontend"
+  (cd frontend && npm run build)
+  ok "Node setup complete"
+}
+
+build_image() {
+  setup_frontend_if_needed
+  bold "Building Docker image: $IMAGE_NAME"
+  docker build -t "$IMAGE_NAME" .
+  ok "Docker image built"
+}
+
+setup_frontend_if_needed() {
+  if [ ! -d frontend/node_modules ]; then
+    warn "frontend/node_modules missing; installing frontend dependencies"
+    (cd frontend && npm install)
+  fi
+  bold "Building frontend"
+  (cd frontend && npm run build)
+}
+
+start_stack() {
+  local profile="${1:-}"
+  local do_build="${2:-1}"
+  local do_pull="${3:-0}"
+  require_docker
+  ensure_env
+  check_port || exit 1
+  [ "$do_pull" = "1" ] && compose pull mongo
+  [ "$do_build" = "1" ] && build_image
+  if [ -n "$profile" ]; then
+    bold "Starting $APP_NAME with profile: $profile"
+    compose --profile "$profile" up -d
+  else
+    bold "Starting $APP_NAME"
+    compose up -d mongo web
+  fi
+  wait_for_web
+  ok "$APP_NAME is starting at $(web_url)"
+}
+
+wait_for_web() {
+  printf 'Waiting for web'
+  for _ in $(seq 1 30); do
+    if curl -fsS "$(web_url)/api/health" >/dev/null 2>&1; then
+      printf '\n'
+      ok "Health check passed"
+      return 0
+    fi
+    printf '.'
+    sleep 2
+  done
+  printf '\n'
+  warn "Web health check did not pass yet. Use ./oxideos logs web"
+}
+
+seed_db() {
+  require_docker
+  bold "Seeding database"
+  compose exec web node backend/scripts/seed.js
+}
+
+show_status() {
+  require_docker
+  bold "$APP_NAME status"
+  compose ps
+  printf '\n'
+  muted "URL: $(web_url)"
+  muted "Default seeded login: admin / admin123, unless changed in .env"
+}
+
+doctor() {
+  require_docker
+  ensure_env
+  bold "$APP_NAME doctor"
+  ok "Repo: $ROOT_DIR"
+  [ -f "$COMPOSE_FILE" ] && ok "Compose file found" || err "Missing $COMPOSE_FILE"
+  [ -S /var/run/docker.sock ] && ok "Docker socket exists" || warn "Docker socket not found at /var/run/docker.sock"
+  [ -d frontend/dist ] && ok "Frontend build exists" || warn "frontend/dist missing; run ./oxideos build"
+  if docker image inspect "$IMAGE_NAME" >/dev/null 2>&1; then ok "Image exists: $IMAGE_NAME"; else warn "Image missing: $IMAGE_NAME"; fi
+  if [ -f vpn/wireguard/wg0.conf ]; then ok "WireGuard config found"; else warn "No vpn/wireguard/wg0.conf yet, VPN profile will start without tunnel"; fi
+  if curl -fsS "$(web_url)/api/health" >/dev/null 2>&1; then ok "Web health endpoint responding"; else warn "Web health endpoint is not responding"; fi
+}
+
+clean_docker() {
+  require_docker
+  bold "Cleaning stopped OxideOS user containers and dangling images"
+  docker ps -a --filter "name=cloudos-user-" --filter "status=exited" -q | xargs -r docker rm
+  docker image prune -f
+  ok "Clean complete"
+}
+
+clean_user_containers() {
+  require_docker
+  local ids
+  ids="$(docker ps -a --filter "name=cloudos-user-" -q || true)"
+  if [ -n "$ids" ]; then
+    docker rm -f $ids
+    ok "Removed OxideOS user containers"
+  else
+    muted "No OxideOS user containers to remove"
+  fi
+}
+
+workspace_rebuild() {
+  require_docker
+  bold "Force rebuilding Linux workspace image"
+  docker rmi -f cloudos-workspace:latest >/dev/null 2>&1 || true
+  compose exec -e CONTAINER_REBUILD_IMAGE=1 web node backend/scripts/buildWorkspace.js
+}
+
+reset_db() {
+  require_docker
+  if [ "${args[0]:-}" != "--yes" ]; then
+    err "Refusing to reset database without --yes"
+    err "This drops Mongo data. Run: ./oxideos reset-db --yes"
+    exit 1
+  fi
+  bold "Resetting Mongo database"
+  compose exec -e CONFIRM_RESET=YES web node backend/scripts/resetDatabase.js
+  seed_db
+  ok "Database reset and seed complete"
+}
+
+factory_reset() {
+  require_docker
+  if [ "${args[0]:-}" != "--yes" ]; then
+    err "Refusing factory reset without --yes"
+    err "This removes Mongo volume, user containers, workspace image, and data/users/*."
+    exit 1
+  fi
+  bold "Factory resetting OxideOS"
+  clean_user_containers
+  compose down -v
+  docker rmi -f cloudos-workspace:latest >/dev/null 2>&1 || true
+  mkdir -p data/users
+  find data/users -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+  ok "Factory reset complete. Run ./oxideos start --pull next."
+}
+
+fix_port() {
+  require_docker
+  ensure_env
+  local port ids
+  port="$(host_port)"
+  bold "Checking Docker containers publishing host port $port"
+  ids="$(docker ps -a --filter "publish=$port" -q || true)"
+  if [ -n "$ids" ]; then
+    docker ps -a --filter "publish=$port" --format '  {{.Names}}\t{{.Status}}\t{{.Ports}}'
+    warn "Removing the containers above"
+    docker rm -f $ids
+    ok "Removed containers publishing $port"
+    return 0
+  fi
+  warn "No Docker container found with publish=$port."
+  warn "If Docker still says the port is allocated, restart Docker:"
+  warn "  systemctl restart docker"
+  warn "Or change .env to HOST_PORT=35510 and start again."
+}
+
+cmd="${1:-help}"
+shift || true
+
+no_build=0
+pull=0
+args=()
+for arg in "$@"; do
+  case "$arg" in
+    --no-build) no_build=1 ;;
+    --pull) pull=1 ;;
+    *) args+=("$arg") ;;
+  esac
+done
+
+case "$cmd" in
+  setup) setup_node ;;
+  build) require_docker; ensure_env; build_image ;;
+  start) start_stack "" "$((1 - no_build))" "$pull" ;;
+  start:vpn) start_stack "vpn" "$((1 - no_build))" "$pull" ;;
+  start:privacy) start_stack "privacy" "$((1 - no_build))" "$pull" ;;
+  stop) require_docker; compose stop ;;
+  down) require_docker; compose down ;;
+  restart) require_docker; ensure_env; build_image; compose up -d --force-recreate web ;;
+  seed) seed_db ;;
+  workspace:build) require_docker; compose exec web node backend/scripts/buildWorkspace.js ;;
+  workspace:rebuild) workspace_rebuild ;;
+  reset-db) reset_db ;;
+  factory-reset) factory_reset ;;
+  logs) require_docker; compose logs -f "${args[0]:-web}" ;;
+  status) show_status ;;
+  doctor) doctor ;;
+  shell) require_docker; compose exec web bash ;;
+  clean) clean_docker ;;
+  fix-port) fix_port ;;
+  help|-h|--help) usage ;;
+  *)
+    err "Unknown command: $cmd"
+    usage
+    exit 1
+    ;;
+esac
